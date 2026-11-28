@@ -1,0 +1,1 @@
+![The MCP servers page in the Settings panel, with the user/project scope dropdown, the Servers and JSON tabs, and collapsible groups for the shared user-level fleet, project overlays, inherited entries, hidden overridden entries, and DSH-native sources with their live status and actions](preview.svg)

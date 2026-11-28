@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MCP 服务器",
+    "description": "配置本 DeepSeek Harness 连接的 MCP 服务器：用户级为共享 fleet，项目级作为覆盖层，覆盖时隐藏共享版本并挂载项目版本。在「设置 → MCP 服务器」中选择作用域，在「服务器 / JSON」两个 Tab 间切换，可添加、编辑、启用、停用、删除、测试、重启、导入、导出或整体替换；项目墓碑会隐藏继承的共享条目。智能体也可通过 mcp_servers_* 工具完成同样的操作。面向 MCP 协议版本 2026-07-28。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

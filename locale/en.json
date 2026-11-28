@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MCP servers",
+    "description": "Configure the MCP servers this DeepSeek Harness connects to: a shared user-level fleet, plus per-project overrides that hide the shared copy and mount a project version. Open Settings → MCP servers to choose a scope, switch between the Servers and JSON tabs, and add, edit, enable, disable, remove, test, restart, import, export, or replace servers. The agent can do the same through the mcp_servers_* tools. Targets the MCP protocol revision 2026-07-28.",
+    "detail": "docs/DETAIL.md"
+  }
+}

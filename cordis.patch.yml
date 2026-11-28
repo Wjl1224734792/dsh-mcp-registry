@@ -1,0 +1,18 @@
+# The MCP registry row.
+#
+# The row specifier must equal the `name` field of this package.json verbatim:
+# the host discovers the browser half through `nearestPackage`, which compares
+# the row specifier to the nearest manifest's name and silently drops the
+# client bundle (no error, no log) on any mismatch.
+#
+# `inject` lists the Host services this plugin needs. The row stays inactive
+# (rather than half-loaded) in a profile that composes no MCP manager.
+- insert:
+    - id: dsh-mcp-registry
+      name: dsh-mcp-registry
+      inject:
+        - mcpManager
+        - settings
+        - tools
+        - configEditor
+        - agents
