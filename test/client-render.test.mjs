@@ -284,6 +284,8 @@ const loading = render(captured.component, { ...base, view: null })
 check(hasText(loading, 'state.loading'), 'the page renders before the first read')
 
 const userTree = render(captured.component, base)
+check(countTypes(userTree, 'style') === 1, 'the page ships exactly one stylesheet')
+check(hasText(userTree, '.dshmcp-row'), 'the stylesheet covers the server rows')
 check(hasText(userTree, 'group.user'), 'the user tab renders the user group')
 check(hasText(userTree, 'shared'), 'the user tab renders a user server')
 check(hasText(userTree, 'badge.user'), 'the user server carries its source badge')

@@ -638,63 +638,421 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.dshmcp { display: flex; flex-direction: column; gap: 14px; font-size: 13px; color: var(--dsw-alias-label-primary); }
+.dshmcp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 4px 0 28px;
+  box-sizing: border-box;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  container-type: inline-size;
+}
 .dshmcp-head { display: flex; flex-direction: column; gap: 4px; }
-.dshmcp-title { font-size: 15px; font-weight: 600; }
-.dshmcp-sub { color: var(--dsw-alias-label-secondary); }
-.dshmcp-meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--dsw-alias-label-secondary); font-size: 12px; align-items: center; }
-.dshmcp-scopeBar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 9px 11px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-layer-1); }
-.dshmcp-scopeLabel { font-weight: 600; font-size: 12px; }
-.dshmcp-select { min-width: 240px; max-width: 520px; }
-.dshmcp-file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
-.dshmcp-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.dshmcp-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--dsw-alias-border-l1); }
-.dshmcp-tab { padding: 7px 14px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-weight: 600; cursor: pointer; }
+.dshmcp-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.dshmcp-sub { color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary)); font-size: 13px; line-height: 20px; }
+.dshmcp-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dshmcp-meta > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 1px 8px;
+  border: 0.5px solid transparent;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dshmcp-scopeBar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 14px;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l4, var(--dsw-alias-border-l2)));
+  border-radius: var(--dsw-radius-xl, 12px);
+  background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1));
+}
+.dshmcp-scopeLabel { font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--dsw-alias-label-secondary); }
+.dshmcp-select { width: 100%; min-width: 0; max-width: none; }
+.dshmcp-selectWrap { position: relative; display: flex; min-width: 0; }
+.dshmcp-selectWrap > .dshmcp-input { appearance: none; width: 100%; padding-right: 28px; }
+.dshmcp-selectWrap::after {
+  content: '';
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border-right: 1.5px solid var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  border-bottom: 1.5px solid var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.dshmcp-file {
+  grid-column: 1 / -1;
+  justify-self: start;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.dshmcp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dshmcp-alerts { display: flex; flex-direction: column; gap: 8px; }
+.dshmcp-tabs { display: flex; gap: 18px; align-items: flex-end; border-bottom: 0.5px solid var(--dsw-alias-border-l2); }
+.dshmcp-tab {
+  appearance: none;
+  margin: 0 0 -0.5px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
 .dshmcp-tab[aria-selected="true"] { color: var(--dsw-alias-brand-primary); border-bottom-color: var(--dsw-alias-brand-primary); }
-.dshmcp-group { display: flex; flex-direction: column; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-layer-1); overflow: hidden; }
-.dshmcp-groupHeader { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: none; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font: inherit; text-align: left; cursor: pointer; }
-.dshmcp-chevron { width: 14px; color: var(--dsw-alias-label-secondary); }
-.dshmcp-groupTitle { font-weight: 600; flex: 1; }
-.dshmcp-count { padding: 0 7px; border-radius: 9px; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-secondary); font-size: 11px; }
-.dshmcp-groupBody { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
-.dshmcp-row { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 9px; background: var(--dsw-alias-bg-base); flex-wrap: wrap; }
-.dshmcp-rowMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.dshmcp-name { font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.dshmcp-target { color: var(--dsw-alias-label-secondary); font-size: 12px; overflow-wrap: anywhere; }
-.dshmcp-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.dshmcp-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dshmcp-tab:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary)); outline-offset: 2px; border-radius: 4px; }
+.dshmcp-busyBar {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+}
+.dshmcp-busyBar::after {
+  content: '';
+  position: absolute;
+  inset: 0 55% 0 0;
+  border-radius: inherit;
+  background: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
+  animation: dshmcp-slide 1.1s ease-in-out infinite;
+}
+@keyframes dshmcp-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(280%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dshmcp-busyBar::after { animation-duration: 3s; }
+}
+.dshmcp-group {
+  display: flex;
+  flex-direction: column;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l4, var(--dsw-alias-border-l2)));
+  border-radius: var(--dsw-radius-xl, 12px);
+  background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1));
+  overflow: hidden;
+}
+.dshmcp-groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  background: var(--dsw-alias-menu-group-header-fill, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dshmcp-groupHeader[aria-expanded="true"] { border-bottom: 0.5px solid var(--dsw-alias-border-l2); }
+.dshmcp-groupHeader:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary)); outline-offset: -2px; }
+.dshmcp-chevron {
+  width: 12px;
+  flex: none;
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  font-size: 10px;
+  line-height: 1;
+  text-align: center;
+}
+.dshmcp-groupTitle { flex: 1; min-width: 0; font-size: 14px; line-height: 22px; font-weight: 500; }
+.dshmcp-count {
+  flex: none;
+  min-width: 20px;
+  padding: 0 7px;
+  border: 0.5px solid transparent;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+.dshmcp-groupBody { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.dshmcp-groupBody > .dshmcp-hint { padding: 0 2px 2px; }
+.dshmcp-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) fit-content(220px);
+  grid-template-areas:
+    "dot main status"
+    ". actions actions";
+  align-items: start;
+  gap: 3px 10px;
+  padding: 11px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md, 8px);
+  background: transparent;
+}
+.dshmcp-dot { grid-area: dot; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; flex: none; }
 .dshmcp-dot-success { background: var(--dsw-alias-state-success-primary); }
 .dshmcp-dot-warn { background: var(--dsw-alias-state-warn-primary); }
 .dshmcp-dot-error { background: var(--dsw-alias-state-error-primary); }
 .dshmcp-dot-idle { background: var(--dsw-alias-state-idle-primary); }
-.dshmcp-status { font-size: 12px; color: var(--dsw-alias-label-secondary); }
-.dshmcp-badge { padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-layer-2); border: 1px solid var(--dsw-alias-border-l1); }
-.dshmcp-badge-user { color: var(--dsw-alias-brand-primary); border-color: var(--dsw-alias-brand-primary); }
-.dshmcp-badge-project { color: var(--dsw-alias-state-warn-primary); border-color: var(--dsw-alias-state-warn-primary); }
-.dshmcp-badge-disabled { color: var(--dsw-alias-label-secondary); }
-.dshmcp-badge-invalid { color: var(--dsw-alias-state-error-primary); border-color: var(--dsw-alias-state-error-primary); }
-.dshmcp-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 10px; background: var(--dsw-alias-bg-layer-2); }
-.dshmcp-field { display: flex; flex-direction: column; gap: 4px; }
-.dshmcp-label { font-size: 12px; font-weight: 600; }
-.dshmcp-input { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: inherit; }
-.dshmcp-textarea { min-height: 70px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.dshmcp-jsonText { min-height: 260px; }
-.dshmcp-button { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font: inherit; cursor: pointer; }
-.dshmcp-button:hover { border-color: var(--dsw-alias-brand-primary); }
-.dshmcp-button[disabled] { opacity: 0.5; cursor: default; }
-.dshmcp-buttonPrimary { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-brand-primary); }
+.dshmcp-rowMain { grid-area: main; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dshmcp-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; line-height: 20px; font-weight: 600; }
+.dshmcp-target {
+  color: var(--dsw-alias-label-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.dshmcp-status {
+  grid-area: status;
+  align-self: start;
+  max-width: none;
+  padding: 1px 8px;
+  border: 0.5px solid transparent;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.dshmcp-actions { grid-area: actions; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding-top: 2px; }
+.dshmcp-actions .dshmcp-button { height: 28px; padding: 0 10px; font-size: 12px; }
+.dshmcp-actions > .dshmcp-rowError { margin-right: auto; text-align: left; }
+.dshmcp-rowError,
+.dshmcp-rowReason {
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dshmcp-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 5px;
+  border: 0.5px solid transparent;
+  border-radius: 4px;
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.dshmcp-badge-user,
+.dshmcp-badge-shared {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 9%, transparent);
+  color: var(--dsw-alias-brand-primary);
+}
+.dshmcp-badge-project {
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 9%, transparent);
+  color: var(--dsw-alias-state-warn-primary);
+}
+.dshmcp-badge-hidden,
+.dshmcp-badge-unmirrored {
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 10%, transparent);
+  color: var(--dsw-alias-state-warn-primary);
+}
+.dshmcp-badge-invalid {
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 9%, transparent);
+  color: var(--dsw-alias-state-error-primary);
+}
+.dshmcp-badge-disabled { color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary)); }
+.dshmcp-badge-inherited,
+.dshmcp-badge-manager,
+.dshmcp-badge-static { color: var(--dsw-alias-label-secondary); }
+.dshmcp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke, var(--dsw-alias-border-l4, var(--dsw-alias-border-l2)));
+  border-radius: var(--dsw-radius-xl, 12px);
+  background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1));
+}
+.dshmcp-form > .dshmcp-label:first-child { font-size: 14px; line-height: 22px; font-weight: 600; }
+.dshmcp-field { display: flex; flex-direction: column; gap: 6px; }
+.dshmcp-field + .dshmcp-field {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--dsw-alias-border-l2);
+}
+.dshmcp-label { font-size: 12px; line-height: 18px; font-weight: 600; }
+.dshmcp-field > .dshmcp-label { color: var(--dsw-alias-label-secondary); font-weight: 500; }
+.dshmcp-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 0.5px solid var(--dsw-alias-border-l4, var(--dsw-alias-border-l3, var(--dsw-alias-border-l2)));
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  line-height: 20px;
+}
+.dshmcp-input:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary));
+  outline-offset: 1px;
+  border-color: var(--dsw-alias-brand-primary);
+}
+.dshmcp-input:disabled {
+  background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2));
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  cursor: not-allowed;
+}
+.dshmcp-textarea { min-height: 64px; height: auto; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.55; }
+.dshmcp-importText { min-height: 160px; }
+.dshmcp-jsonText { min-height: 300px; }
+.dshmcp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 0.5px solid var(--dsw-alias-border-l4, var(--dsw-alias-border-l3, var(--dsw-alias-border-l2)));
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dshmcp-button:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary));
+  outline-offset: 1px;
+}
+.dshmcp-button:disabled { opacity: 0.5; cursor: default; }
+.dshmcp-buttonPrimary {
+  border-color: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
+  background: var(--dsw-alias-button-primary-fill, var(--dsw-alias-brand-primary));
+  color: var(--dsw-alias-label-primary-foreground, var(--dsw-alias-label-on-color));
+}
 .dshmcp-buttonDanger { color: var(--dsw-alias-state-error-primary); }
-.dshmcp-error { padding: 9px 11px; border-radius: 8px; border: 1px solid var(--dsw-alias-state-error-primary); color: var(--dsw-alias-state-error-primary); white-space: pre-wrap; }
-.dshmcp-notice { padding: 9px 11px; border-radius: 8px; border: 1px solid var(--dsw-alias-state-success-primary); color: var(--dsw-alias-state-success-primary); white-space: pre-wrap; }
-.dshmcp-warning { padding: 9px 11px; border-radius: 8px; border: 1px solid var(--dsw-alias-state-warn-primary); color: var(--dsw-alias-state-warn-primary); white-space: pre-wrap; }
-.dshmcp-hint { color: var(--dsw-alias-label-secondary); font-size: 12px; }
-.dshmcp-errorRow { display: flex; flex-direction: column; gap: 2px; padding: 8px 11px; border: 1px dashed var(--dsw-alias-state-error-primary); border-radius: 9px; }
+.dshmcp-error,
+.dshmcp-notice,
+.dshmcp-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 0.5px solid transparent;
+  border-radius: var(--dsw-radius-md, 8px);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dshmcp-error {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);
+  color: var(--dsw-alias-state-error-primary);
+}
+.dshmcp-notice {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 8%, transparent);
+  color: var(--dsw-alias-state-success-primary);
+}
+.dshmcp-notice > span { flex: 1; min-width: 0; }
+.dshmcp-noticeClose {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.dshmcp-noticeClose:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary));
+  outline-offset: 1px;
+}
+.dshmcp-warning {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 8%, transparent);
+  color: var(--dsw-alias-state-warn-primary);
+}
+.dshmcp-hint { color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary)); font-size: 12px; line-height: 18px; }
 .dshmcp-json { display: flex; flex-direction: column; gap: 10px; }
 .dshmcp-jsonToolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.dshmcp-readonly { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); }
+.dshmcp-readonly { background: var(--dsw-alias-bg-skeleton, var(--dsw-alias-bg-layer-2)); color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary)); }
 .dshmcp-footer { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.dshmcp-empty { padding: 10px 0; color: var(--dsw-alias-label-secondary); font-size: 12px; }
-.dshmcp-rowError { color: var(--dsw-alias-state-error-primary); font-size: 12px; white-space: pre-wrap; }
+.dshmcp-empty {
+  padding: 28px 16px;
+  border: 0.5px dashed var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-xl, 12px);
+  background: var(--dsw-alias-settings-card-fill, var(--dsw-alias-bg-layer-1));
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+  font-size: 13px;
+  text-align: center;
+}
+@media (hover: hover) {
+  .dshmcp-tab:hover { color: var(--dsw-alias-label-primary); }
+  .dshmcp-groupHeader:hover { background: var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-layer-2)); }
+  .dshmcp-button:hover:not(:disabled) {
+    border-color: var(--dsw-alias-brand-primary);
+    background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-2));
+  }
+  .dshmcp-buttonPrimary:hover:not(:disabled) {
+    border-color: var(--dsw-alias-button-primary-hover, var(--dsw-alias-brand-primary));
+    background: var(--dsw-alias-button-primary-hover, var(--dsw-alias-brand-primary));
+  }
+  .dshmcp-buttonDanger:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent);
+    background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);
+  }
+  .dshmcp-noticeClose:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+}
+@container (max-width: 660px) {
+  .dshmcp-scopeBar { grid-template-columns: minmax(0, 1fr) auto; }
+  .dshmcp-scopeLabel { grid-column: 1 / -1; }
+  .dshmcp-selectWrap { grid-column: 1; }
+  .dshmcp-scopeBar > .dshmcp-button { grid-column: 2; }
+  .dshmcp-row {
+    grid-template-columns: 10px minmax(0, 1fr);
+    grid-template-areas:
+      "dot main"
+      ". status"
+      ". actions";
+  }
+  .dshmcp-status { justify-self: start; margin-top: 2px; }
+  .dshmcp-actions { justify-content: flex-start; }
+}
+@media (pointer: coarse) {
+  input.dshmcp-input,
+  textarea.dshmcp-input { font-size: 16px; }
+}
+
 `
 
     function statusView(status, t) {
@@ -706,24 +1064,35 @@ window.__ModuleLoader__.load({
       if (state === 'connecting') return { dot: 'dshmcp-dot-warn', label: `${t('state.connecting')}${sessions}` }
       if (state === 'reconnecting') return { dot: 'dshmcp-dot-warn', label: `${t('state.reconnecting')}${sessions}` }
       if (state === 'disabled') return { dot: 'dshmcp-dot-idle', label: t('state.disabled') }
-      if (state === 'waiting-credentials') return { dot: 'dshmcp-dot-warn', label: `${t('state.waiting-credentials')}${sessions}` }
+      if (state === 'waiting-credentials') return { dot: 'dshmcp-dot-warn', label: `${t('state.waiting-credentials')}${sessions}`, reason: status.reason ?? '' }
       if (state === 'closed') return { dot: 'dshmcp-dot-idle', label: t('state.closed') }
       if (state === 'failed') {
         const reason = status.reason ? t(`state.failed.${status.reason}`) : ''
-        return { dot: 'dshmcp-dot-error', label: reason ? `${t('state.failed')}: ${reason}` : t('state.failed') }
+        return { dot: 'dshmcp-dot-error', label: t('state.failed'), reason }
       }
       if (state === 'inactive') return { dot: 'dshmcp-dot-idle', label: t('state.inactive') }
       if (state === 'loading') return { dot: 'dshmcp-dot-warn', label: t('state.loading') }
-      if (state === 'unavailable') return { dot: 'dshmcp-dot-error', label: status.reason ? `${t('state.unavailable')}: ${status.reason}` : t('state.unavailable') }
+      if (state === 'unavailable') return { dot: 'dshmcp-dot-error', label: t('state.unavailable'), reason: status.reason ?? '' }
       return { dot: 'dshmcp-dot-idle', label: state }
     }
 
+    const BADGE_CLASS = {
+      user: 'user',
+      project: 'project',
+      override: 'project',
+      invalid: 'invalid',
+      disabled: 'disabled',
+      tombstone: 'disabled',
+      shared: 'shared',
+      hidden: 'hidden',
+      manager: 'manager',
+      static: 'static',
+      unmirrored: 'unmirrored',
+      inherited: 'inherited',
+    }
+
     function badgeClass(kind) {
-      if (kind === 'user') return 'dshmcp-badge dshmcp-badge-user'
-      if (kind === 'project') return 'dshmcp-badge dshmcp-badge-project'
-      if (kind === 'invalid') return 'dshmcp-badge dshmcp-badge-invalid'
-      if (kind === 'disabled' || kind === 'tombstone') return 'dshmcp-badge dshmcp-badge-disabled'
-      return 'dshmcp-badge'
+      return `dshmcp-badge dshmcp-badge-${BADGE_CLASS[kind] ?? 'default'}`
     }
 
     function Group(props) {
@@ -750,6 +1119,13 @@ window.__ModuleLoader__.load({
     function Row(props) {
       const { row, kind, t, project, onEdit, onRemove, onProbe, onRestart, onToggle, onOverride, onDisableInherited, onRestore } = props
       const status = statusView(row.status, t)
+      const busy = props.busy === true
+      const action = (label, onClick, danger) => h('button', {
+        type: 'button',
+        className: `dshmcp-button${danger === true ? ' dshmcp-buttonDanger' : ''}`,
+        disabled: busy,
+        onClick,
+      }, label)
       const badges = []
       if (row.source === 'user') badges.push(['user', t('badge.user')])
       if (row.source === 'project') badges.push(['project', t('badge.project')])
@@ -777,39 +1153,39 @@ window.__ModuleLoader__.load({
         if (row.state === 'invalid' || row.state === 'tombstone') {
           actions.push(h('span', { className: 'dshmcp-rowError' }, row.error || t('badge.invalid')))
         } else {
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onEdit(row) }, t('edit')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onProbe(row) }, t('probe')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onRestart(row) }, t('restart')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onToggle(row, row.enabled === false) }, row.enabled === false ? t('enable') : t('disable')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonDanger', onClick: () => onRemove(row) }, t('remove')))
+          actions.push(action(t('edit'), () => onEdit(row)))
+          actions.push(action(t('probe'), () => onProbe(row)))
+          actions.push(action(t('restart'), () => onRestart(row)))
+          actions.push(action(row.enabled === false ? t('enable') : t('disable'), () => onToggle(row, row.enabled === false)))
+          actions.push(action(t('remove'), () => onRemove(row), true))
         }
       } else if (kind === 'projectFile') {
         if (row.state === 'invalid') {
           actions.push(h('span', { className: 'dshmcp-rowError' }, row.error || t('badge.invalid')))
         } else if (row.state === 'tombstone') {
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onRestore(row) }, t('restore')))
+          actions.push(action(t('restore'), () => onRestore(row)))
         } else {
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onEdit(row) }, t('edit')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onProbe(row) }, t('probe')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onRestart(row) }, t('restart')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onToggle(row, row.enabled === false) }, row.enabled === false ? t('enable') : t('disable')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonDanger', onClick: () => onRemove(row) }, t('remove')))
+          actions.push(action(t('edit'), () => onEdit(row)))
+          actions.push(action(t('probe'), () => onProbe(row)))
+          actions.push(action(t('restart'), () => onRestart(row)))
+          actions.push(action(row.enabled === false ? t('enable') : t('disable'), () => onToggle(row, row.enabled === false)))
+          actions.push(action(t('remove'), () => onRemove(row), true))
         }
       } else if (kind === 'inherited') {
-        actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onOverride(row) }, t('override')))
-        actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onDisableInherited(row) }, t('disableInherited')))
-        actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onProbe(row) }, t('probe')))
-        actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onRestart(row) }, t('restart')))
+        actions.push(action(t('override'), () => onOverride(row)))
+        actions.push(action(t('disableInherited'), () => onDisableInherited(row)))
+        actions.push(action(t('probe'), () => onProbe(row)))
+        actions.push(action(t('restart'), () => onRestart(row)))
       } else if (kind === 'overridden') {
         if (row.projectState === 'invalid') {
           actions.push(h('span', { className: 'dshmcp-rowError' }, (row.projectRow && row.projectRow.error) || t('badge.invalid')))
         } else if (row.projectState === 'disabled') {
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onRestore(row) }, t('removeOverride')))
+          actions.push(action(t('removeOverride'), () => onRestore(row)))
         } else {
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onEdit(row.projectRow) }, t('edit')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onProbe(row) }, t('probe')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button', onClick: () => onRestart(row) }, t('restart')))
-          actions.push(h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonDanger', onClick: () => onRemove(row.projectRow ?? row) }, t('removeOverride')))
+          actions.push(action(t('edit'), () => onEdit(row.projectRow)))
+          actions.push(action(t('probe'), () => onProbe(row)))
+          actions.push(action(t('restart'), () => onRestart(row)))
+          actions.push(action(t('removeOverride'), () => onRemove(row.projectRow ?? row), true))
         }
       }
       return h('div', { className: 'dshmcp-row' },
@@ -820,6 +1196,7 @@ window.__ModuleLoader__.load({
             ...badges.map(([kindName, label]) => h('span', { key: `${row.name}-${kindName}`, className: badgeClass(kindName) }, label)),
           ),
           h('div', { className: 'dshmcp-target' }, row.target || (row.error || '')),
+          status.reason ? h('div', { className: 'dshmcp-rowReason' }, status.reason) : null,
           row.error && row.state !== 'invalid' ? h('div', { className: 'dshmcp-rowError' }, row.error) : null,
         ),
         h('div', { className: 'dshmcp-status' }, status.label),
@@ -879,35 +1256,49 @@ window.__ModuleLoader__.load({
         ),
         h('div', { className: 'dshmcp-field' },
           h('label', { className: 'dshmcp-label' }, t('field.transport')),
-          h('select', {
-            className: 'dshmcp-input',
-            value: state.transport,
-            onChange: event => update({ transport: event.target.value }),
-          },
-            h('option', { value: 'stdio' }, t('field.transport.stdio')),
-            h('option', { value: 'streamable-http' }, t('field.transport.http')),
+          h('div', { className: 'dshmcp-selectWrap' },
+            h('select', {
+              className: 'dshmcp-input dshmcp-select',
+              value: state.transport,
+              onChange: event => update({ transport: event.target.value }),
+            },
+              h('option', { value: 'stdio' }, t('field.transport.stdio')),
+              h('option', { value: 'streamable-http' }, t('field.transport.http')),
+            ),
           ),
         ),
         state.transport === 'stdio'
-          ? h('div', { className: 'dshmcp-field' },
-            h('label', { className: 'dshmcp-label' }, t('field.command')),
-            h('input', { className: 'dshmcp-input', value: state.command, onChange: event => update({ command: event.target.value }) }),
-            h('label', { className: 'dshmcp-label' }, t('field.args')),
-            h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: state.argsText, onChange: event => update({ argsText: event.target.value }) }),
-            h('div', { className: 'dshmcp-hint' }, t('field.args.hint')),
-            h('label', { className: 'dshmcp-label' }, t('field.env')),
-            h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: state.envText, onChange: event => update({ envText: event.target.value }) }),
-            h('div', { className: 'dshmcp-hint' }, t('field.env.hint')),
-            h('label', { className: 'dshmcp-label' }, t('field.cwd')),
-            h('input', { className: 'dshmcp-input', value: state.cwd, onChange: event => update({ cwd: event.target.value }) }),
-          )
-          : h('div', { className: 'dshmcp-field' },
-            h('label', { className: 'dshmcp-label' }, t('field.url')),
-            h('input', { className: 'dshmcp-input', value: state.url, onChange: event => update({ url: event.target.value }) }),
-            h('label', { className: 'dshmcp-label' }, t('field.headers')),
-            h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: state.headersText, onChange: event => update({ headersText: event.target.value }) }),
-            h('div', { className: 'dshmcp-hint' }, t('field.headers.hint')),
-          ),
+          ? [
+            h('div', { key: 'command', className: 'dshmcp-field' },
+              h('label', { className: 'dshmcp-label' }, t('field.command')),
+              h('input', { className: 'dshmcp-input', value: state.command, onChange: event => update({ command: event.target.value }) }),
+            ),
+            h('div', { key: 'args', className: 'dshmcp-field' },
+              h('label', { className: 'dshmcp-label' }, t('field.args')),
+              h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: state.argsText, onChange: event => update({ argsText: event.target.value }) }),
+              h('div', { className: 'dshmcp-hint' }, t('field.args.hint')),
+            ),
+            h('div', { key: 'env', className: 'dshmcp-field' },
+              h('label', { className: 'dshmcp-label' }, t('field.env')),
+              h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: state.envText, onChange: event => update({ envText: event.target.value }) }),
+              h('div', { className: 'dshmcp-hint' }, t('field.env.hint')),
+            ),
+            h('div', { key: 'cwd', className: 'dshmcp-field' },
+              h('label', { className: 'dshmcp-label' }, t('field.cwd')),
+              h('input', { className: 'dshmcp-input', value: state.cwd, onChange: event => update({ cwd: event.target.value }) }),
+            ),
+          ]
+          : [
+            h('div', { key: 'url', className: 'dshmcp-field' },
+              h('label', { className: 'dshmcp-label' }, t('field.url')),
+              h('input', { className: 'dshmcp-input', value: state.url, onChange: event => update({ url: event.target.value }) }),
+            ),
+            h('div', { key: 'headers', className: 'dshmcp-field' },
+              h('label', { className: 'dshmcp-label' }, t('field.headers')),
+              h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: state.headersText, onChange: event => update({ headersText: event.target.value }) }),
+              h('div', { className: 'dshmcp-hint' }, t('field.headers.hint')),
+            ),
+          ],
         state.error ? h('div', { className: 'dshmcp-error' }, state.error) : null,
         h('div', { className: 'dshmcp-footer' },
           h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonPrimary', disabled: state.busy, onClick: save }, t('save')),
@@ -986,7 +1377,11 @@ window.__ModuleLoader__.load({
 
       const view = snapshot.view
       if (view === null) {
-        return h('div', { className: 'dshmcp' }, h('div', { className: 'dshmcp-hint' }, t('state.loading')), snapshot.error ? h('div', { className: 'dshmcp-error' }, snapshot.error) : null)
+        return h('div', { className: 'dshmcp' },
+          h('style', { key: 'dshmcp-style' }, CSS),
+          h('div', { className: 'dshmcp-empty' }, t('state.loading')),
+          snapshot.error ? h('div', { className: 'dshmcp-error' }, snapshot.error) : null,
+        )
       }
 
       const projects = Array.isArray(view.projects) ? view.projects : []
@@ -1091,6 +1486,7 @@ window.__ModuleLoader__.load({
               row,
               kind: 'user',
               t,
+      busy: snapshot.busy,
               onEdit: openEdit,
               onRemove: remove,
               onProbe: probe,
@@ -1115,6 +1511,7 @@ window.__ModuleLoader__.load({
               row,
               kind: 'projectFile',
               t,
+      busy: snapshot.busy,
               onEdit: openEdit,
               onRemove: remove,
               onProbe: probe,
@@ -1139,6 +1536,7 @@ window.__ModuleLoader__.load({
               row,
               kind: 'inherited',
               t,
+      busy: snapshot.busy,
               onEdit: openOverride,
               onProbe: probe,
               onRestart: restart,
@@ -1162,6 +1560,7 @@ window.__ModuleLoader__.load({
               row,
               kind: 'overridden',
               t,
+      busy: snapshot.busy,
               onEdit: openEdit,
               onRemove: remove,
               onProbe: probe,
@@ -1186,12 +1585,47 @@ window.__ModuleLoader__.load({
             row,
             kind: 'external',
             t,
+      busy: snapshot.busy,
           })),
         ))
       }
 
+      if (groups.length === 0) {
+        groups.push(h('div', { key: 'empty', className: 'dshmcp-empty' }, t('empty.none')))
+      }
+
+      const alerts = []
+      if (snapshot.notice) {
+        alerts.push(h('div', { key: 'notice', className: 'dshmcp-notice' },
+          h('span', null, snapshot.notice.message),
+          h('button', {
+            type: 'button',
+            className: 'dshmcp-noticeClose',
+            'aria-label': t('close'),
+            onClick: () => store.dismiss(),
+          }, '×'),
+        ))
+      }
+      if (snapshot.error) alerts.push(h('div', { key: 'error', className: 'dshmcp-error' }, snapshot.error))
+      if (support.ok === false) alerts.push(h('div', { key: 'support', className: 'dshmcp-warning' }, `${t('error.support')} ${support.reason ?? ''}`))
+      if (runtime.ok === false) alerts.push(h('div', { key: 'runtime', className: 'dshmcp-warning' }, `${t('error.runtime')} ${runtime.reason ?? ''}`))
+      if (view.userFleet !== undefined && view.userFleet.ok === false) {
+        alerts.push(h('div', { key: 'fleet', className: 'dshmcp-warning' }, `${t('error.userFleet')} ${view.userFleet.error ?? ''}`))
+      }
+      if (file?.error) {
+        alerts.push(h('div', { key: 'file', className: 'dshmcp-error' },
+          h('div', null, `${t('error.file')} ${file.error}`),
+          h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonDanger', onClick: reset }, t('reset')),
+        ))
+      }
+      if (scope !== 'user' && scope.missing) {
+        alerts.push(h('div', { key: 'missing', className: 'dshmcp-warning' }, `${t('scope.missing')} ${t('scope.missingHint')}`))
+      }
+      const alertBlock = alerts.length > 0 ? h('div', { className: 'dshmcp-alerts' }, ...alerts) : null
+
       const scopeFile = scope === 'user' ? view.user?.path : scope.filePath
       return h('div', { className: 'dshmcp' },
+        h('style', { key: 'dshmcp-style' }, CSS),
         h('div', { className: 'dshmcp-head' },
           h('div', { className: 'dshmcp-title' }, t('title')),
           h('div', { className: 'dshmcp-sub' }, t('subtitle')),
@@ -1203,29 +1637,20 @@ window.__ModuleLoader__.load({
         ),
         h('div', { className: 'dshmcp-scopeBar' },
           h('span', { className: 'dshmcp-scopeLabel' }, t('scope.label')),
-          h('select', {
-            className: 'dshmcp-input dshmcp-select',
-            value: scope === 'user' ? 'user' : scope.path,
-            onChange: event => store.setScope(event.target.value),
-          },
-            h('option', { value: 'user' }, t('scope.user')),
-            ...projects.map(item => h('option', { key: item.path, value: item.path }, `${item.title} — ${item.path}`)),
+          h('div', { className: 'dshmcp-selectWrap' },
+            h('select', {
+              className: 'dshmcp-input dshmcp-select',
+              value: scope === 'user' ? 'user' : scope.path,
+              onChange: event => store.setScope(event.target.value),
+            },
+              h('option', { value: 'user' }, t('scope.user')),
+              ...projects.map(item => h('option', { key: item.path, value: item.path }, item.title)),
+            ),
           ),
           h('button', { type: 'button', className: 'dshmcp-button', onClick: () => void store.refresh({ reload: true }) }, t('scope.reload')),
           h('span', { className: 'dshmcp-file' }, `${t('scope.file')}: ${scopeFile ?? ''}`),
         ),
-        snapshot.notice ? h('div', { className: 'dshmcp-notice' }, snapshot.notice.message) : null,
-        snapshot.error ? h('div', { className: 'dshmcp-error' }, snapshot.error) : null,
-        support.ok === false ? h('div', { className: 'dshmcp-warning' }, `${t('error.support')} ${support.reason ?? ''}`) : null,
-        runtime.ok === false ? h('div', { className: 'dshmcp-warning' }, `${t('error.runtime')} ${runtime.reason ?? ''}`) : null,
-        view.userFleet !== undefined && view.userFleet.ok === false
-          ? h('div', { className: 'dshmcp-warning' }, `${t('error.userFleet')} ${view.userFleet.error ?? ''}`)
-          : null,
-        file?.error ? h('div', { className: 'dshmcp-error' },
-          h('div', null, `${t('error.file')} ${file.error}`),
-          h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonDanger', onClick: reset }, t('reset')),
-        ) : null,
-        scope !== 'user' && scope.missing ? h('div', { className: 'dshmcp-warning' }, `${t('scope.missing')} ${t('scope.missingHint')}`) : null,
+        alertBlock,
         h('div', { className: 'dshmcp-toolbar' },
           h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonPrimary', onClick: scope === 'user' ? openUserAdd : openProjectAdd }, t('add')),
           h('button', { type: 'button', className: 'dshmcp-button', onClick: () => store.setImportOpen(true) }, t('import')),
@@ -1248,6 +1673,7 @@ window.__ModuleLoader__.load({
             onClick: () => store.setTab('json'),
           }, t('tab.json')),
         ),
+        snapshot.busy ? h('div', { className: 'dshmcp-busyBar', role: 'progressbar', 'aria-label': t('state.loading') }) : null,
         form !== null ? h(ServerForm, {
           key: `${form.scope}:${form.project ?? ''}:${form.action}:${form.name ?? ''}`,
           form,
@@ -1259,7 +1685,7 @@ window.__ModuleLoader__.load({
           ? h('div', { className: 'dshmcp-form' },
             h('div', { className: 'dshmcp-label' }, t('import.title')),
             h('div', { className: 'dshmcp-hint' }, t('import.hint')),
-            h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: importText, onChange: event => setImportText(event.target.value) }),
+            h('textarea', { className: 'dshmcp-input dshmcp-textarea dshmcp-importText', value: importText, onChange: event => setImportText(event.target.value) }),
             importError ? h('div', { className: 'dshmcp-error' }, importError) : null,
             h('div', { className: 'dshmcp-footer' },
               h('button', { type: 'button', className: 'dshmcp-button dshmcp-buttonPrimary', disabled: snapshot.busy, onClick: () => { void importRun() } }, t('import.run')),
@@ -1270,7 +1696,7 @@ window.__ModuleLoader__.load({
         snapshot.exportOpen || exportText !== ''
           ? h('div', { className: 'dshmcp-form' },
             h('div', { className: 'dshmcp-label' }, t('export')),
-            h('textarea', { className: 'dshmcp-input dshmcp-textarea', value: exportText, readOnly: true }),
+            h('textarea', { className: 'dshmcp-input dshmcp-textarea dshmcp-readonly', value: exportText, readOnly: true }),
             h('div', { className: 'dshmcp-footer' },
               h('button', {
                 type: 'button',
